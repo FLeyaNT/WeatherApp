@@ -21,13 +21,13 @@ class SearchHistoryStorage(
         .distinctUntilChanged()
 
     suspend fun addQuery(query: String) {
-        if (query.isBlank()) return
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return
 
         dataStore.edit { preferences ->
             val current = decode(preferences[queriesKey])
-            preferences[queriesKey] = gson.toJson(
-                updateHistory(current, query)
-            )
+            val recent = listOf(trimmed) + current.filterNot { it.equals(trimmed, ignoreCase = true) }
+            preferences[queriesKey] = gson.toJson(recent.take(5))
         }
     }
 

@@ -31,17 +31,13 @@ class FavoritesStorage(private val dataStore: DataStore<Preferences>) {
             when {
                 current.any { it.id == savedCity.id } -> {
                     change = FavoriteChange.REMOVED
-                    preferences[citiesKey] = gson.toJson(
-                        removeFavorite(current, savedCity.id)
-                    )
+                    preferences[citiesKey] = gson.toJson(current.filterNot { it.id == savedCity.id })
                 }
                 current.size >= MAX_CITIES -> {
                     change = FavoriteChange.LIMIT_REACHED
                 }
                 else -> {
-                    preferences[citiesKey] = gson.toJson(
-                        addFavorite(current, savedCity)
-                    )
+                    preferences[citiesKey] = gson.toJson(current + savedCity)
                 }
             }
         }
@@ -50,9 +46,8 @@ class FavoritesStorage(private val dataStore: DataStore<Preferences>) {
 
     suspend fun removeCity(cityId: String) {
         dataStore.edit { preferences ->
-            preferences[citiesKey] = gson.toJson(
-                removeFavorite(decode(preferences[citiesKey]), cityId)
-            )
+            val current = decode(preferences[citiesKey])
+            preferences[citiesKey] = gson.toJson(current.filterNot { it.id == cityId })
         }
     }
 

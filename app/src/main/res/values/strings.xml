@@ -89,9 +89,23 @@
     <string name="widget_name">Погода</string>
     <string name="widget_description">Погода последнего выбранного города. Нажмите, чтобы открыть приложение.</string>
     <string name="widget_empty">Нажмите на виджет и выберите город в приложении.</string>
-    <string name="widget_load_error">Нет погоды. Проверьте интернет и обновите данные в приложении.</string>
+    <string name="widget_load_error">Нет погоды. Проверьте интернет и нажмите на значок обновления.</string>
     <string name="widget_refresh_failed">Не удалось обновить</string>
     <string name="widget_data_at">Данные: %1$s</string>
+    <string name="widget_updated_at">Обновлено: %1$s</string>
+    <string name="location_map">Карта местоположения</string>
+    <string name="location_map_request">Нажмите «Моя локация», чтобы показать своё местоположение на карте.</string>
+    <string name="location_map_disabled">Включите геолокацию Android, чтобы показать своё местоположение.</string>
+    <string name="location_map_unavailable">Не удалось загрузить карту. Проверьте подключение к интернету.</string>
+    <string name="chart_temperature">Изменение температуры</string>
+    <string name="chart_precipitation">Количество осадков по часам</string>
+    <string name="chart_mm">мм</string>
+    <string name="chart_selected">%1$s · %2$s</string>
+    <string name="daily_column_date">Дата</string>
+    <string name="daily_column_temperature">Мин. / макс.\nтемпература</string>
+    <string name="daily_column_precipitation">Вероятность\nосадков, %</string>
+    <string name="chart_temperature_hint">Точки — прогноз температуры на каждый час по местному времени города.</string>
+    <string name="chart_precipitation_hint">Высота столбца — количество осадков за час в миллиметрах.</string>
     <string name="widget_preview_temperature" translatable="false">+3 °C</string>
     <string name="widget_preview_icon" translatable="false">⛅</string>
     <string name="gps_accuracy_setting">Точность GPS</string>

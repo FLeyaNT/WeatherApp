@@ -18,13 +18,17 @@ import com.example.weatherapp.ui.weather.WeatherViewModel
 import com.example.weatherapp.ui.weather.WeatherViewModelFactory
 import com.example.weatherapp.ui.settings.*
 import com.example.weatherapp.ui.common.localizedText
+import com.example.weatherapp.ui.common.LocalCityNameLocalizer
+import com.example.weatherapp.ui.map.CurrentLocationMapScreen
 
-private enum class AppScreen { WEATHER, SEARCH, FAVORITES, SETTINGS }
+private enum class AppScreen { WEATHER, SEARCH, FAVORITES, SETTINGS, LOCATION_MAP }
 
 @Composable
 fun WeatherApp(container: AppContainer, widgetOpenRequest: Int = 0) {
     SettingsProvider(container) { settingsViewModel ->
-        WeatherNavigation(container, settingsViewModel, widgetOpenRequest)
+        CompositionLocalProvider(LocalCityNameLocalizer provides container.cityNameLocalizer) {
+            WeatherNavigation(container, settingsViewModel, widgetOpenRequest)
+        }
     }
 }
 
@@ -77,6 +81,10 @@ private fun WeatherNavigation(container: AppContainer, settingsViewModel: Settin
     }
 
     when (screen) {
+        AppScreen.LOCATION_MAP -> CurrentLocationMapScreen(
+            locationRepository = container.locationRepository,
+            onBack = { screen = AppScreen.WEATHER }
+        )
         AppScreen.SETTINGS -> SettingsRoute(settingsViewModel) { screen = AppScreen.WEATHER }
         AppScreen.SEARCH -> SearchRoute(
             viewModel = searchViewModel,
@@ -108,7 +116,8 @@ private fun WeatherNavigation(container: AppContainer, settingsViewModel: Settin
                 screen = AppScreen.SEARCH
             },
             onFavorites = { screen = AppScreen.FAVORITES },
-            onSettings = { screen = AppScreen.SETTINGS }
+            onSettings = { screen = AppScreen.SETTINGS },
+            onLocationMap = { screen = AppScreen.LOCATION_MAP }
         )
     }
 

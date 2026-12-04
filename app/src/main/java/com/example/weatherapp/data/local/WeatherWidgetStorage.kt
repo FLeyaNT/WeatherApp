@@ -10,12 +10,17 @@ import com.example.weatherapp.model.DefaultCities
 import com.example.weatherapp.model.Weather
 import com.google.gson.Gson
 import com.google.gson.JsonParseException
+import java.time.Instant
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 val Context.weatherWidgetDataStore by preferencesDataStore(name = "weather_widget")
 
-data class WidgetSnapshot(val current: CurrentWeather, val timezone: String)
+data class WidgetSnapshot(
+    val current: CurrentWeather,
+    val timezone: String,
+    val refreshedAt: Long? = null
+)
 
 data class WeatherWidgetState(
     val city: City = DefaultCities.Moscow,
@@ -26,7 +31,10 @@ data class WeatherWidgetState(
 data class WidgetRefreshRequest(val city: City, val generation: Long)
 
 /** Сохраняем город и последнюю погоду, чтобы виджет работал после закрытия приложения. */
-class WeatherWidgetStorage(private val dataStore: DataStore<Preferences>) {
+class WeatherWidgetStorage(
+    private val dataStore: DataStore<Preferences>,
+    private val now: () -> Long = { Instant.now().epochSecond }
+) {
     private val gson = Gson()
     private val cityKey = stringPreferencesKey("city")
     private val snapshotKey = stringPreferencesKey("snapshot")
@@ -90,7 +98,7 @@ class WeatherWidgetStorage(private val dataStore: DataStore<Preferences>) {
     private fun writeWeather(preferences: MutablePreferences, weather: Weather) {
         val cached = readJson(preferences[snapshotKey], WidgetSnapshot::class.java)
         if (cached == null || weather.current.observedAt >= cached.current.observedAt) {
-            preferences[snapshotKey] = gson.toJson(WidgetSnapshot(weather.current, weather.timezone))
+            preferences[snapshotKey] = gson.toJson(WidgetSnapshot(weather.current, weather.timezone, now()))
         }
         preferences[errorKey] = false
     }

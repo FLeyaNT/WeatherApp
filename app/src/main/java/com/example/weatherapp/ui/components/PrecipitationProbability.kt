@@ -45,7 +45,7 @@ fun PrecipitationProbability(
             contentDescription = spokenText
         }
     ) {
-        Text(probability?.let { "$it%" } ?: "—")
+        Text(probability?.let { "$it%" } ?: "—", maxLines = 1)
         // В дневных строках сохраняем колонку значка, даже когда осадков нет.
         if (condition != null || reserveIconSpace) {
             Box(

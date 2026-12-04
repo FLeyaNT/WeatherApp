@@ -1,5 +1,6 @@
 package com.example.weatherapp.ui.location
 
+import android.location.Location
 import com.example.weatherapp.R
 import com.example.weatherapp.model.GpsAccuracy
 import com.example.weatherapp.ui.common.UiMessage
@@ -23,11 +24,22 @@ fun rememberLocationAction(
     geocoder: ReverseGeocoder,
     onCityFound: (City) -> Unit
 ): LocationAction {
+    val settings by rememberUpdatedState(LocalAppSettings.current)
+    return rememberCoordinatesAction(repository) { coordinates ->
+        onCityFound(geocoder.resolve(coordinates, settings.language.tag))
+    }
+}
+
+@Composable
+internal fun rememberCoordinatesAction(
+    repository: LocationRepository,
+    onLocationFound: suspend (Location) -> Unit
+): LocationAction {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val settings by rememberUpdatedState(LocalAppSettings.current)
 
-    val currentOnCityFound by rememberUpdatedState(onCityFound)
+    val currentOnLocationFound by rememberUpdatedState(onLocationFound)
 
     var locating by remember {
         mutableStateOf(false)
@@ -47,9 +59,7 @@ fun rememberLocationAction(
                     val coordinates =
                         repository.currentLocation(settings)
 
-                    val city = geocoder.resolve(coordinates, settings.language.tag)
-
-                    currentOnCityFound(city)
+                    currentOnLocationFound(coordinates)
                 } catch (exception: CancellationException) {
                     throw exception
                 } catch (_: Exception) {

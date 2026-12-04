@@ -1,6 +1,5 @@
 package com.example.weatherapp.data.local
 
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,10 +26,7 @@ class SearchHistoryStorageTest {
     private fun storage(file: File): SearchHistoryStorage {
         val job = SupervisorJob()
         jobs += job
-        val dataStore = PreferenceDataStoreFactory.create(
-            scope = CoroutineScope(Dispatchers.IO + job),
-            produceFile = { file }
-        )
+        val dataStore = testPreferencesDataStore(file, CoroutineScope(Dispatchers.IO + job))
         return SearchHistoryStorage(dataStore)
     }
 

@@ -24,11 +24,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.weatherapp.model.CurrentWeather
 import com.example.weatherapp.ui.favorites.components.FavoriteCityButton
 import com.example.weatherapp.ui.theme.WeatherAppTheme
-import com.example.weatherapp.util.weatherIcon
 
 @Composable
 fun CurrentWeatherCard(
@@ -83,11 +81,10 @@ fun CurrentWeatherCard(
                     modifier = Modifier.weight(1f)
                 )
 
-                Text(
-                    text = weatherIcon(weather.weatherCode, weather.isDay),
-                    style = MaterialTheme.typography.displayMedium,
-                    fontSize = 60.sp,
-                    modifier = Modifier.padding(start = 16.dp)
+                AnimatedWeatherIcon(
+                    code = weather.weatherCode,
+                    isDay = weather.isDay,
+                    modifier = Modifier.size(100.dp)
                 )
             }
 

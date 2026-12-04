@@ -13,6 +13,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 class WeatherWidgetWorker(context: Context, parameters: WorkerParameters) :
     CoroutineWorker(context, parameters) {
 
+    private val shouldRetry: Boolean
+        get() = WidgetUpdateScheduler.IMMEDIATE_REFRESH !in tags && runAttemptCount < 2
+
     override suspend fun doWork(): Result {
         if (!WidgetUpdateScheduler.hasWidgets(applicationContext)) {
             WidgetUpdateScheduler.cancel(applicationContext)
@@ -33,12 +36,12 @@ class WeatherWidgetWorker(context: Context, parameters: WorkerParameters) :
             }
             container.widgetStorage.finishRefresh(request, weather)
             WeatherWidget().updateAll(applicationContext)
-            return if (weather == null && runAttemptCount < 2) Result.retry() else Result.success()
+            return if (weather == null && shouldRetry) Result.retry() else Result.success()
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
             Log.e("WeatherWidget", "Widget update failed", error)
-            return if (runAttemptCount < 2) Result.retry() else Result.failure()
+            return if (shouldRetry) Result.retry() else Result.failure()
         }
     }
 }

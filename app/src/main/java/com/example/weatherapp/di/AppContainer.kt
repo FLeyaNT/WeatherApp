@@ -1,6 +1,7 @@
 package com.example.weatherapp.di
 
 import android.content.Context
+import com.example.weatherapp.data.location.CityNameLocalizer
 import com.example.weatherapp.data.local.SettingsStorage
 import com.example.weatherapp.data.local.settingsDataStore
 import com.example.weatherapp.data.local.FavoritesStorage
@@ -18,6 +19,9 @@ import com.example.weatherapp.data.local.weatherWidgetDataStore
 import com.example.weatherapp.widget.WeatherWidgetSync
 
 class AppContainer(context: Context) {
+    private companion object {
+        val sharedCityRepository by lazy { CityRepository(ApiClient.geocodingApi) }
+    }
 
     private val appContext = context.applicationContext
 
@@ -30,9 +34,7 @@ class AppContainer(context: Context) {
             api = ApiClient.weatherApi
         )
 
-    val cityRepository = CityRepository(
-        api = ApiClient.geocodingApi
-    )
+    val cityRepository = sharedCityRepository
 
     val searchHistoryStorage = SearchHistoryStorage(
         appContext.searchHistoryDataStore
@@ -45,4 +47,5 @@ class AppContainer(context: Context) {
 
     val reverseGeocoder =
         ReverseGeocoder(appContext)
+    val cityNameLocalizer = CityNameLocalizer(cityRepository, reverseGeocoder)
 }

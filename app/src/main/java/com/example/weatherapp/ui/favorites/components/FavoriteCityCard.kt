@@ -4,8 +4,7 @@ import com.example.weatherapp.R
 import androidx.compose.ui.res.stringResource
 import com.example.weatherapp.ui.settings.temperatureText
 import com.example.weatherapp.ui.common.localizedText
-import com.example.weatherapp.ui.common.cityDisplayName
-import com.example.weatherapp.ui.common.cityCountry
+import com.example.weatherapp.ui.common.cityPresentation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -34,8 +33,9 @@ fun FavoriteCityCard(
         ) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(cityDisplayName(state.city), style = MaterialTheme.typography.titleLarge)
-                    if (state.city.country.isNotBlank()) Text(cityCountry(state.city))
+                    val presentation = cityPresentation(state.city)
+                    Text(presentation.name, style = MaterialTheme.typography.titleLarge)
+                    if (presentation.country.isNotBlank()) Text(presentation.country)
                 }
                 TextButton(onClick = onRemove, enabled = !saving) {
                     Text(stringResource(R.string.remove))

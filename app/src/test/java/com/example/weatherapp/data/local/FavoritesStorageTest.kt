@@ -1,6 +1,5 @@
 package com.example.weatherapp.data.local
 
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.example.weatherapp.model.City
 import com.example.weatherapp.model.favoriteId
 import java.io.File
@@ -22,10 +21,7 @@ class FavoritesStorageTest {
     private fun storage(file: File): FavoritesStorage {
         val job = SupervisorJob()
         jobs += job
-        return FavoritesStorage(PreferenceDataStoreFactory.create(
-            scope = CoroutineScope(Dispatchers.IO + job),
-            produceFile = { file }
-        ))
+        return FavoritesStorage(testPreferencesDataStore(file, CoroutineScope(Dispatchers.IO + job)))
     }
 
     @After fun closeStores() = runBlocking {

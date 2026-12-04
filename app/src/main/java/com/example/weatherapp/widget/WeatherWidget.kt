@@ -10,6 +10,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import com.example.weatherapp.di.AppContainer
+import com.example.weatherapp.ui.common.rememberCityLabels
 import kotlinx.coroutines.flow.first
 
 class WeatherWidget : GlanceAppWidget() {
@@ -23,7 +24,8 @@ class WeatherWidget : GlanceAppWidget() {
         provideContent {
             val state by container.widgetStorage.state.collectAsState(initialState)
             val settings by container.settingsStorage.settings.collectAsState(initialSettings)
-            WeatherWidgetContent(state, settings)
+            val labels = rememberCityLabels(state.city, settings.language.tag, container.cityNameLocalizer)
+            WeatherWidgetContent(state, settings, labels?.name)
         }
     }
 }

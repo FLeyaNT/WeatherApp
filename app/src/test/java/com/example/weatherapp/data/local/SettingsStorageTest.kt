@@ -19,9 +19,7 @@ class SettingsStorageTest {
     private fun dataStore(file: File): DataStore<Preferences> {
         val job = SupervisorJob()
         jobs += job
-        return PreferenceDataStoreFactory.create(
-            scope = CoroutineScope(Dispatchers.IO + job), produceFile = { file }
-        )
+        return testPreferencesDataStore(file, CoroutineScope(Dispatchers.IO + job))
     }
     @After fun closeStores() = runBlocking { jobs.forEach { it.cancelAndJoin() } }
 

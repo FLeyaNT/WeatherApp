@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -15,11 +14,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.weatherapp.model.Weather
-import com.example.weatherapp.ui.common.cityDisplayName
+import com.example.weatherapp.ui.common.cityPresentation
 import com.example.weatherapp.ui.components.CurrentWeatherCard
-import com.example.weatherapp.ui.components.DailyForecastRow
 import com.example.weatherapp.ui.components.HourlyForecastRow
 import com.example.weatherapp.ui.components.SunTimesCard
+import com.example.weatherapp.ui.weather.components.PrecipitationForecastChart
+import com.example.weatherapp.ui.weather.components.TemperatureForecastChart
+import com.example.weatherapp.ui.weather.components.DailyForecastSection
 import com.example.weatherapp.util.formatCityTime
 import com.example.weatherapp.util.next24Hours
 import java.time.Instant
@@ -59,7 +60,7 @@ fun WeatherContent(
     ) {
         item {
             CurrentWeatherCard(
-                cityName = cityDisplayName(weather.city),
+                cityName = cityPresentation(weather.city).name,
                 isGpsLocation = weather.city.id == "gps",
                 weather = weather.current,
                 description = description,
@@ -118,25 +119,9 @@ fun WeatherContent(
             )
         }
 
-        item {
-            Text(
-                stringResource(R.string.daily_forecast),
-                style = MaterialTheme.typography.titleLarge
-            )
-        }
-
-        items(
-            items = weather.daily.take(7),
-            key = { it.timestamp }
-        ) { day ->
-            DailyForecastRow(
-                day = day,
-                dateLabel = Instant.ofEpochSecond(day.timestamp)
-                    .atZone(ZoneId.of(weather.timezone))
-                    .toLocalDate()
-                    .toString()
-            )
-        }
+        item { DailyForecastSection(weather.daily, weather.timezone) }
+        item { TemperatureForecastChart(hours, weather.timezone) }
+        item { PrecipitationForecastChart(hours, weather.timezone) }
 
         item {
             Text(stringResource(R.string.weather_credit))

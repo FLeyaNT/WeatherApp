@@ -22,10 +22,10 @@ internal fun Context.widgetContext(settings: AppSettings): Context {
     return createConfigurationContext(configuration)
 }
 
-internal fun widgetCityName(context: Context, city: City): String = when {
-    city.id == DefaultCities.Moscow.id -> context.getString(R.string.moscow)
-    city.name == "Моя локация" || city.name == "My location" -> context.getString(R.string.my_location)
-    else -> city.name
+internal fun widgetCityName(context: Context, city: City, localizedName: String?): String {
+    if (city.id == DefaultCities.Moscow.id) return context.getString(R.string.moscow)
+    val name = localizedName?.ifBlank { city.name } ?: city.name
+    return if (name == "Моя локация" || name == "My location") context.getString(R.string.my_location) else name
 }
 
 internal fun widgetTemperature(celsius: Double, settings: AppSettings): String {
@@ -45,5 +45,5 @@ internal fun widgetWind(context: Context, speed: Double, settings: AppSettings):
 internal fun widgetDataTime(timestamp: Long, timezone: String, settings: AppSettings): String {
     val zone = runCatching { ZoneId.of(timezone) }.getOrDefault(ZoneId.of("UTC"))
     return Instant.ofEpochSecond(timestamp).atZone(zone)
-        .format(DateTimeFormatter.ofPattern("dd.MM HH:mm", Locale.forLanguageTag(settings.language.tag)))
+        .format(DateTimeFormatter.ofPattern("dd.MM HH:mm:ss", Locale.forLanguageTag(settings.language.tag)))
 }

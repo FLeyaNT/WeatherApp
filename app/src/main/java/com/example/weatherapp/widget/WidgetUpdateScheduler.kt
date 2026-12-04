@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit
 object WidgetUpdateScheduler {
     private const val PERIODIC_WORK = "weather_widget_periodic"
     private const val REFRESH_WORK = "weather_widget_refresh"
+    internal const val IMMEDIATE_REFRESH = "weather_widget_immediate"
 
     fun hasWidgets(context: Context): Boolean = AppWidgetManager.getInstance(context)
         .getAppWidgetIds(ComponentName(context, WeatherWidgetReceiver::class.java)).isNotEmpty()
@@ -28,7 +29,7 @@ object WidgetUpdateScheduler {
         if (!hasWidgets(context)) return
         WorkManager.getInstance(context).enqueueUniqueWork(
             REFRESH_WORK, ExistingWorkPolicy.KEEP,
-            OneTimeWorkRequestBuilder<WeatherWidgetWorker>().build()
+            OneTimeWorkRequestBuilder<WeatherWidgetWorker>().addTag(IMMEDIATE_REFRESH).build()
         )
     }
 

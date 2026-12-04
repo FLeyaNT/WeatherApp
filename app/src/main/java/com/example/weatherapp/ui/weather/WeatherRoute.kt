@@ -29,7 +29,8 @@ fun WeatherRoute(
     favoritesViewModel: FavoritesViewModel,
     onSearch: () -> Unit,
     onFavorites: () -> Unit,
-    onSettings: () -> Unit
+    onSettings: () -> Unit,
+    onLocationMap: () -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val favorites by favoritesViewModel.state.collectAsStateWithLifecycle()
@@ -42,12 +43,19 @@ fun WeatherRoute(
 
     Scaffold(
         topBar = {
-            WeatherToolbar(
-                onSearch = onSearch,
-                onRefresh = viewModel::refresh,
-                onFavorites = onFavorites,
-                onSettings = onSettings
-            )
+            Column {
+                WeatherToolbar(
+                    onSearch = onSearch,
+                    onRefresh = viewModel::refresh,
+                    onFavorites = onFavorites,
+                    onSettings = onSettings
+                )
+                Surface(tonalElevation = 3.dp) {
+                    TextButton(onClick = onLocationMap, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.location_map))
+                    }
+                }
+            }
         },
         floatingActionButton = {
             FloatingActionButton(

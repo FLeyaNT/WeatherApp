@@ -1,6 +1,5 @@
 package com.example.weatherapp.data.local
 
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.example.weatherapp.model.*
 import java.io.File
 import kotlinx.coroutines.*
@@ -17,12 +16,13 @@ class WeatherWidgetStorageTest {
     private val moscow = DefaultCities.Moscow
     private val otherCity = City("2", "Test city", "Test country", 1.0, 2.0)
 
-    private fun storage(file: File = File(folder.root, "widget.preferences_pb")): WeatherWidgetStorage {
+    private fun storage(
+        file: File = File(folder.root, "widget.preferences_pb"),
+        now: () -> Long = { 1794402100L }
+    ): WeatherWidgetStorage {
         val job = SupervisorJob()
         jobs += job
-        return WeatherWidgetStorage(PreferenceDataStoreFactory.create(
-            scope = CoroutineScope(Dispatchers.IO + job), produceFile = { file }
-        ))
+        return WeatherWidgetStorage(testPreferencesDataStore(file, CoroutineScope(Dispatchers.IO + job)), now)
     }
 
     @After fun closeStores() = runBlocking { jobs.forEach { it.cancelAndJoin() } }
@@ -52,6 +52,22 @@ class WeatherWidgetStorageTest {
         assertTrue(state.refreshFailed)
         storage.finishRefresh(storage.beginRefresh(), weather(moscow, 1.0))
         assertFalse(storage.state.first().refreshFailed)
+    }
+
+    @Test fun successfulRefreshUpdatesTimeEvenWhenObservationIsUnchanged() = runBlocking {
+        var now = 1794402100L
+        val storage = storage(now = { now })
+        val sameObservation = weather(moscow, 5.0)
+        storage.saveWeather(sameObservation)
+        val before = storage.state.first().snapshot!!
+        now += 20
+        storage.finishRefresh(storage.beginRefresh(), sameObservation)
+        val after = storage.state.first().snapshot!!
+        assertEquals(before.current.observedAt, after.current.observedAt)
+        assertEquals(now, after.refreshedAt)
+        now += 20
+        storage.finishRefresh(storage.beginRefresh(), null)
+        assertEquals(after.refreshedAt, storage.state.first().snapshot!!.refreshedAt)
     }
 
     @Test fun changingCityClearsOldWeatherAndItsError() = runBlocking {
