@@ -11,8 +11,11 @@ object WidgetUpdateScheduler {
     private const val REFRESH_WORK = "weather_widget_refresh"
     internal const val IMMEDIATE_REFRESH = "weather_widget_immediate"
 
-    fun hasWidgets(context: Context): Boolean = AppWidgetManager.getInstance(context)
-        .getAppWidgetIds(ComponentName(context, WeatherWidgetReceiver::class.java)).isNotEmpty()
+    fun hasWidgets(context: Context): Boolean {
+        val manager = AppWidgetManager.getInstance(context)
+        return listOf(WeatherWidgetReceiver::class.java, WideWeatherWidgetReceiver::class.java)
+            .any { receiver -> manager.getAppWidgetIds(ComponentName(context, receiver)).isNotEmpty() }
+    }
 
     fun schedule(context: Context, minutes: Int) {
         if (!hasWidgets(context)) return

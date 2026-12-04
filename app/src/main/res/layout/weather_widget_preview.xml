@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@drawable/widget_background" android:padding="12dp"
+    android:background="@drawable/widget_background" android:padding="8dp"
     android:orientation="vertical">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="36dp"
+    <LinearLayout android:layout_width="match_parent" android:layout_height="28dp"
         android:orientation="horizontal" android:gravity="center_vertical">
         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="@string/moscow" android:textSize="18sp" android:textStyle="bold" android:textColor="#F4EFFA" />
-        <ImageView android:layout_width="44dp" android:layout_height="24dp" android:scaleType="centerInside"
+            android:text="@string/moscow" android:textSize="15sp" android:textStyle="bold" android:textColor="#F4EFFA" />
+        <ImageView android:layout_width="32dp" android:layout_height="20dp" android:scaleType="centerInside"
             android:src="@drawable/ic_refresh" android:contentDescription="@string/refresh" />
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:gravity="center_vertical">
         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="@string/widget_preview_temperature" android:textSize="32sp" android:textStyle="bold" android:textColor="#F4EFFA" />
+            android:text="@string/widget_preview_temperature" android:textSize="18sp" android:textStyle="bold" android:textColor="#F4EFFA" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/widget_preview_icon" android:textSize="60sp" android:textStyle="bold" android:textColor="#F4EFFA" />
+            android:text="@string/widget_preview_icon" android:textSize="34sp" android:textStyle="bold" android:textColor="#F4EFFA" />
     </LinearLayout>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/condition_partly_cloudy" android:textSize="14sp" android:textStyle="bold" android:textColor="#F4EFFA" />
+        android:text="@string/condition_partly_cloudy" android:textSize="11sp" android:textStyle="bold" android:textColor="#F4EFFA" />
 </LinearLayout>

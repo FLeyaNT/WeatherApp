@@ -86,7 +86,8 @@
     <string name="refresh_setting">Частота обновления</string>
     <string name="refresh_option">Каждые %1$d мин</string>
     <string name="refresh_hint">Погода и избранные города обновляются, пока приложение открыто. Виджет обновляется и в фоне с этим же интервалом; Android может задерживать обновления для экономии заряда.</string>
-    <string name="widget_name">Погода</string>
+    <string name="widget_name">Погода 2×2</string>
+    <string name="widget_name_wide">Погода 4×2</string>
     <string name="widget_description">Погода последнего выбранного города. Нажмите, чтобы открыть приложение.</string>
     <string name="widget_empty">Нажмите на виджет и выберите город в приложении.</string>
     <string name="widget_load_error">Нет погоды. Проверьте интернет и нажмите на значок обновления.</string>

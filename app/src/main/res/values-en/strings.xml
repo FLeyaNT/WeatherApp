@@ -86,7 +86,8 @@
     <string name="refresh_setting">Refresh interval</string>
     <string name="refresh_option">Every %1$d min</string>
     <string name="refresh_hint">Weather and favorite cities refresh while the app is open. The widget also refreshes in the background at this interval; Android may delay updates to save battery.</string>
-    <string name="widget_name">Weather</string>
+    <string name="widget_name">Weather 2×2</string>
+    <string name="widget_name_wide">Weather 4×2</string>
     <string name="widget_description">Weather for the last selected city. Tap to open the app.</string>
     <string name="widget_empty">Tap the widget and choose a city in the app.</string>
     <string name="widget_load_error">No weather. Check your connection and tap the refresh icon.</string>

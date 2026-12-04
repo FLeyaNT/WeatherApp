@@ -4,7 +4,7 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 
-class WeatherWidgetReceiver : GlanceAppWidgetReceiver() {
+open class WeatherWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget = WeatherWidget()
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
@@ -14,6 +14,8 @@ class WeatherWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        WidgetUpdateScheduler.cancel(context)
+        if (!WidgetUpdateScheduler.hasWidgets(context)) WidgetUpdateScheduler.cancel(context)
     }
 }
+
+class WideWeatherWidgetReceiver : WeatherWidgetReceiver()
